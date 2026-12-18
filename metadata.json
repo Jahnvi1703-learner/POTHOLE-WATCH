@@ -1,0 +1,6 @@
+{
+  "name": "POTHOLE WATCH",
+  "description": "Vehicle-mounted ESP32-CAM pothole and road hurdle detection dashboard with real-time 3D detection, directional audio alerts, sensor telemetry, and route mapping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

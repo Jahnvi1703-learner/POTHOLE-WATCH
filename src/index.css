@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-masthead: "Playfair Display", "Times New Roman", Times, Georgia, serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-masthead {
+    font-family: var(--font-masthead);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gradient-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes brand-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(-36deg);
+  }
+  50% {
+    transform: rotate(36deg);
+  }
+  100% {
+    transform: rotate(-36deg);
+  }
+}
+
+@keyframes emblem-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-gradient-slow {
+  background-size: 200% 200%;
+  animation: gradient-drift 10s ease infinite;
+}
+
+.animate-brand-shimmer {
+  background-size: 220% 100%;
+  animation: brand-shimmer 4.5s linear infinite;
+}
+
+.animate-radar-sweep {
+  transform-origin: 140px 172px;
+  animation: radar-sweep 4.2s ease-in-out infinite;
+}
+
+.animate-emblem-spin {
+  transform-origin: 12px 12px;
+  animation: emblem-spin 6s linear infinite;
+}
+
+.bg-telemetry-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-slow,
+  .animate-brand-shimmer,
+  .animate-radar-sweep,
+  .animate-emblem-spin {
+    animation: none;
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #0f172a;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.25);
+}
